@@ -7,6 +7,8 @@ import com.java25.repository.ClientRepo;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 @Transactional
 public class ClientServiceImpl implements ClientService {
@@ -24,5 +26,9 @@ public class ClientServiceImpl implements ClientService {
 
         Client savedClient = clientRepo.save(client);
         return new CreateClientResponseDTO(savedClient.getClientId(), "Client created successfully");
+    }
+
+    public List<Client> getAllClient(){
+        return clientRepo.findAll();
     }
 }
